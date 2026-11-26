@@ -1,0 +1,11 @@
+<!-- ink-peach-hud/data-table: Live data table (pill rows, sticky header, group dividers)
+     Dense live lists. Rows are separated pills (border-spacing), header is sticky tiny-caps mono, numbers/ids in mono, .divider rows group sections, .offline dims a row, .self / .gateway tint special rows. Pair with state-indicator in the first column and .btn actions in the last. -->
+<table class="scan">
+  <thead><tr><th>St</th><th>Device</th><th>IP</th><th>MAC</th><th>Vendor</th><th>Last</th><th style="text-align:right">Control</th></tr></thead>
+  <tbody>
+    <tr class="gateway"><td><span class="state live"><span class="dot"></span></span></td><td class="text">Router<span class="tag-chip router">ROUTER</span></td><td class="num">10.0.0.1</td><td class="id">a4:2b:8c:11:22:33</td><td class="text">Netgear Inc.</td><td class="time">15:11:12</td><td style="text-align:right"><span class="noctl">Gateway</span></td></tr>
+    <tr class="self"><td><span class="state live"><span class="dot"></span></span></td><td class="text">WORKSTATION-01<span class="tag-chip you">YOU</span></td><td class="num">10.0.0.5</td><td class="id">de:ad:be:ef:00:01</td><td class="text">Intel Corporate</td><td class="time">15:11:12</td><td style="text-align:right"><span class="noctl">This device</span></td></tr>
+    <tr class="divider"><td colspan="7">Offline</td></tr>
+    <tr class="offline"><td><span class="state off"><span class="dot"></span></span></td><td class="text"><span class="unk">unknown</span></td><td class="num">10.0.0.40</td><td class="id">f0:18:98:aa:bb:cc</td><td class="text">Apple, Inc.</td><td class="time">14:02:40</td><td><div class="acts"><button class="btn danger">Block</button><button class="btn route">Route</button></div></td></tr>
+  </tbody>
+</table>

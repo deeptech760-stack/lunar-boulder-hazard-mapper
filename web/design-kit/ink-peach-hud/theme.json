@@ -1,0 +1,9 @@
+{
+  "system": "ink-peach-hud",
+  "preset": null,
+  "knobs": {
+    "--good": "#74CFB8",
+    "--http": "#EDCF6E",
+    "--bad": "#E5677F"
+  }
+}

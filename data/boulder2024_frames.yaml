@@ -1,0 +1,6 @@
+path: E:/claude-lab/playground/lunar-boulder-hazard-mapper/data
+train: split_train.txt
+val: split_val.txt
+test: split_test_frames.txt
+names:
+  0: boulder

@@ -1,0 +1,117 @@
+/* Layout for this app only. Every colour, size and duration is a design-kit token. */
+
+/* The HUD kit pins the shell to the viewport. This project has long report panels,
+   so let the document scroll and give every section its natural height. */
+html, body { height: auto; min-height: 100%; }
+body.hud { overflow: auto; }
+#root { height: auto; min-height: 100vh; }
+.app { height: auto; min-height: 100vh; }
+.main { overflow: visible; }
+.view { height: auto; }
+.cols { height: auto; align-items: start; }
+.panel > .pbody { overflow: visible; flex: none; }
+
+.side { display: flex; flex-direction: column; gap: var(--sp-24); min-height: 0; overflow: visible; padding-bottom: var(--sp-8); }
+.quick-add { display: flex; align-items: center; gap: var(--sp-8); }
+.quick-add .quick-scale { width: 64px; }
+.quick-add .unit { font-family: var(--font-mono); font-size: var(--fs-10); color: var(--muted); }
+/* Primary local-image action: mint instead of peach, larger and heavier than the small .btn controls. */
+.quick-add .btn-add-images { font-family: var(--font-display); font-size: var(--fs-13); font-weight: 700;
+  letter-spacing: .08em; padding: var(--sp-12) var(--sp-20); background: var(--good); color: var(--well);
+  box-shadow: var(--nm-out); }
+.quick-add .btn-add-images:hover { color: var(--well); filter: brightness(1.06); }
+.quick-add .btn-add-images:focus-visible { outline: 2px solid var(--good); outline-offset: 3px; }
+.quick-add .btn-add-images:disabled { opacity: .6; }
+.map-panel { display: flex; flex-direction: column; min-height: 0; }
+.map-body { position: relative; display: flex; flex-direction: column; gap: var(--sp-12); flex: none; min-height: 0; }
+.map { flex: none; height: 70vh; min-height: 420px; max-height: 720px; border-radius: var(--r-12); box-shadow: var(--nm-in); background: var(--well); overflow: hidden; }
+.map:focus-visible { outline: 2px solid var(--peach); outline-offset: 2px; }
+
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-8); }
+.map-tools .scene-pick { margin: 0; min-width: 0; flex: 1 1 220px; }
+.map-busy { position: absolute; top: var(--sp-12); left: 50%; transform: translateX(-50%); z-index: 500;
+  padding: var(--sp-6) var(--sp-14); border-radius: var(--r-20); background: var(--surface); box-shadow: var(--nm-out-sm);
+  font-family: var(--font-mono); font-size: var(--fs-11); color: var(--fg); }
+
+/* Leaflet chrome in the system's materials */
+.map.leaflet-container { background: var(--well); font-family: var(--font-mono); }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--surface); color: var(--fg); border-bottom-color: var(--bg-lo); }
+.leaflet-bar { border: none; box-shadow: var(--nm-out-sm); }
+.leaflet-control-scale-line { background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--fg); border-color: var(--fg-dim);
+  font-size: var(--fs-10); }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--bg) 80%, transparent) !important; color: var(--fg-dim) !important;
+  font-size: var(--fs-9); }
+.leaflet-control-attribution a { color: var(--fg-dim); }
+.hazard-overlay { image-rendering: pixelated; }
+
+.site-pin span, .touchdown-pin span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  font-family: var(--font-mono); font-size: var(--fs-11); font-weight: 600; }
+.site-pin span { background: var(--good); color: var(--bg-lo); box-shadow: 0 0 0 2px var(--bg-lo); }
+.touchdown-pin span { background: var(--bg-lo); color: var(--fg); box-shadow: 0 0 0 2px var(--fg); font-size: var(--fs-10); }
+
+/* status "caution" for the hazard classes; same mechanism as .state.live/.cut, coloured by the warning token */
+.state.caution { color: var(--http); } .state.caution .dot { background: var(--http); }
+
+.inspect { display: flex; flex-direction: column; gap: var(--sp-12); }
+.reasons { margin: 0; padding-left: var(--sp-18); color: var(--fg-dim); font-size: var(--fs-12); line-height: 1.5; }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-14); align-items: start; }
+.limits .field { margin: 0; }
+.limits .banner-error, .limits .btn-ghost { grid-column: 1 / -1; }
+.hint-line { display: block; margin-top: var(--sp-4); font-family: var(--font-mono); font-size: var(--fs-9-5); color: var(--muted); }
+
+.sfd-legend { display: flex; flex-wrap: wrap; gap: var(--sp-14); margin-bottom: var(--sp-8); font-family: var(--font-mono);
+  font-size: var(--fs-10); color: var(--fg-dim); }
+.sfd-legend .sw { display: inline-block; width: 14px; height: 2px; margin-right: var(--sp-6); vertical-align: middle; }
+.sfd-legend .sw-1 { background: var(--chart-1); }
+.sfd-legend .sw-2 { background: repeating-linear-gradient(90deg, var(--chart-2) 0 5px, transparent 5px 9px); }
+.sfd-plot { position: relative; }
+.sfd-plot .ax { font-family: var(--font-mono); font-size: var(--fs-9); fill: var(--muted); }
+.sfd-plot .tip { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-10); border-radius: var(--r-8); background: var(--surface-2); box-shadow: var(--nm-out-sm);
+  pointer-events: none; white-space: nowrap; }
+.sfd-plot .tip .k { font-family: var(--font-mono); font-size: var(--fs-9-5); color: var(--muted); }
+.sfd-plot .tip .v { font-family: var(--font-mono); font-size: var(--fs-13); color: var(--fg); }
+.sfd-table summary { cursor: pointer; margin-top: var(--sp-10); font-family: var(--font-mono); font-size: var(--fs-10); color: var(--fg-dim); }
+.sfd-table summary:focus-visible { outline: 2px solid var(--peach); outline-offset: 2px; }
+
+.evidence { display: flex; flex-direction: column; gap: var(--sp-24); height: auto; overflow: visible; }
+.evidence .cols { height: auto; }
+
+.scan tbody tr[tabindex] { cursor: pointer; }
+.scan tbody tr[tabindex]:focus-visible { outline: 2px solid var(--peach); outline-offset: -2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 3D fly-over (tab 03) — canvas fills the view, HUD floats above it */
+.fly { position: relative; height: 70vh; min-height: 480px; max-height: 760px; border-radius: var(--r-12); overflow: hidden;
+  box-shadow: var(--nm-in); background: var(--scrim-lo); }
+.fly canvas { display: block; }
+.fly-hud { position: absolute; left: var(--sp-12); right: var(--sp-12); bottom: var(--sp-12);
+  display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: flex-end; justify-content: space-between;
+  pointer-events: none; }
+.fly-hud > * { pointer-events: auto; }
+.fly-readouts { display: flex; flex-wrap: wrap; gap: var(--sp-8); max-width: 60%; }
+.fly-controls { display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  padding: var(--sp-8) var(--sp-12); border-radius: var(--r-12);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(var(--glass-blur)); box-shadow: var(--nm-out-sm); }
+.fly-controls .field { flex-direction: row; align-items: center; gap: var(--sp-8); margin: 0; }
+.fly-controls .field > span:first-child { font-size: var(--fs-10); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.fly-controls input[type="range"] { width: 110px; accent-color: var(--peach); }
+.fly-controls .num { font-family: var(--font-mono); font-size: var(--fs-11); color: var(--fg); min-width: 38px; text-align: right; }
+.fly-pin { font-family: var(--font-mono); font-size: var(--fs-10); font-weight: 600; letter-spacing: .08em;
+  padding: 1px var(--sp-8); border-radius: var(--r-6); background: var(--bg-lo); color: var(--fg);
+  box-shadow: 0 0 0 2px var(--fg); white-space: nowrap; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .fly { min-height: 60vh; }
+  .fly-hud { flex-direction: column; align-items: stretch; }
+  .fly-readouts { max-width: none; }
+}
+
+@media (max-width: 1080px) {
+  .side { overflow: visible; }
+  .map { min-height: 60vh; }
+}
+@media (max-width: 520px) {
+  .ctx { display: none; }
+}

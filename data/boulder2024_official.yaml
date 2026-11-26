@@ -1,0 +1,6 @@
+path: E:/claude-lab/playground/lunar-boulder-hazard-mapper/data/raw/boulder2024
+train: train/images
+val: validation/images
+test: test/images
+names:
+  0: boulder

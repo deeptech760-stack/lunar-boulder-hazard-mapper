@@ -1,0 +1,32 @@
+Lunar Boulder Hazard Mapper - third-party data, code and references
+
+DATA
+- BOULDERING boulder dataset, 2024 pre-processed release (Detectron2 and YOLO formats).
+  N. C. Prieur et al., Zenodo record 14250874. Licence: CC-BY-4.0.
+  Method paper: Prieur, N. C., et al. (2023), "Automatic characterization of boulders on planetary surfaces
+  from high-resolution satellite images", Journal of Geophysical Research: Planets,
+  https://doi.org/10.1029/2023JE008013
+  Used to train and evaluate the boulder segmentation model. The project adds its own frame-held-out split
+  (scripts/make_splits.py); labels are unchanged.
+- LROC NAC DTM product NAC_DTM_VIKRAMSITE1 (Chandrayaan-3 landing site, pre-landing): orthophoto
+  M1442997156 at 1 m/px and DTM at 3 m/px, LRO-L-LROC-5-RDR-V1.0, volume LROLRC_2001.
+  Credit: NASA/GSFC/Arizona State University.
+
+CODE
+- YOLOv8-BeyondEarth, https://github.com/astroNils/YOLOv8-BeyondEarth (N. C. Prieur), MIT licence.
+  The sliced-inference scheme in lbhm/detect.py (slice size of the training tiles, upscaled inference, dropping
+  predictions that touch an inner slice edge, global NMS) is ported from its predict.py, and the training
+  settings follow its training.py.
+- Ultralytics YOLO (models and library), https://github.com/ultralytics/ultralytics, AGPL-3.0.
+  Fine for this research demo; a closed product would need a different licence or detector.
+- Leaflet 1.9.4, https://leafletjs.com, BSD-2-Clause.
+- Design system "ink-peach-hud" from RootreX (MIT), shipped under web/design-kit/ink-peach-hud. That folder
+  also carries GSAP 3.12.5 (GreenSock standard no-charge licence); see
+  web/design-kit/ink-peach-hud/assets/LICENSES.txt.
+
+REFERENCES USED FOR HAZARD THRESHOLDS
+- Chandrayaan-3 alternate landing site, pre-landing characterisation, arXiv:2308.10712
+  (primary site: slope < 4 deg over about 78 % of the landing area).
+- Chandrayaan-2 landing-site criteria (slopes < 15 deg, boulders < 50 cm), as summarised in
+  https://en.wikipedia.org/wiki/Pragyan_(Chandrayaan-2) citing the 2018 site-selection study.
+- Chandrayaan-3 touchdown coordinates (69 deg 22' 23" S, 32 deg 19' 08" E) as published for Statio Shiv Shakti.

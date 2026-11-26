@@ -1,0 +1,9 @@
+<!-- ink-peach-hud/status-rail: Status rail with live spark
+     Bottom rail: mono counters (KEY value), a 44-bar rate sparkline, and the latest log line right-aligned (doubles as the toast area; prefix "›" ok, "⚠" bad). -->
+<footer class="statusrail">
+  <div class="seg">ENGINE <b>ready</b></div>
+  <div class="seg">ROUTED <b>1</b></div>
+  <div class="seg">RATE <div class="spark" id="spark"></div></div>
+  <div class="log" id="st-log" aria-live="polite">› route.start 10.0.0.23</div>
+</footer>
+<!-- behaviour: <script src="design-kit/ink-peach-hud/scripts/status-rail.js"></script> -->

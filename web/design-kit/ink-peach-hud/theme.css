@@ -1,0 +1,6 @@
+/* ink-peach-hud theme "custom": knob overrides only. Load after tokens.css. */
+:root {
+  --good: #74CFB8;
+  --http: #EDCF6E;
+  --bad: #E5677F;
+}

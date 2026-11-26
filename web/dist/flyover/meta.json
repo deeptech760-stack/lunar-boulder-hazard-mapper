@@ -1,0 +1,22 @@
+{
+  "grid": 512,
+  "world_m": 3999.99999999992,
+  "pixel_m": 7.812499999999844,
+  "h_min": 497.7412414550781,
+  "h_max": 579.7156372070312,
+  "scene": "vikram",
+  "source": "LROC NAC DTM product NAC_DTM_VIKRAMSITE1 (orthophoto M1442997156, 1 m/px; DTM 3 m/px), images acquired 2023-07-03, before the 2023-08-23 landing.",
+  "credit": "NASA/GSFC/Arizona State University",
+  "z_scale": 1.0,
+  "ortho_size": 2048,
+  "points": [
+    {
+      "name": "Vikram touchdown (Statio Shiv Shakti)",
+      "lat": -69.37305555555555,
+      "lon": 32.31888888888889,
+      "note": "Published coordinates; position uncertainty is tens of metres.",
+      "x": 2000.7,
+      "y": 2000.9
+    }
+  ]
+}

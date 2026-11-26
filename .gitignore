@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Node (web/dist is committed on purpose: lbhm.api serves it directly)
+web/node_modules/
+web/dist-ssr/
+*.local
+npm-debug.log*
+
+# Large generated research data / reports (not needed for the live demo)
+data/raw/
+data/split_*.txt
+data/dataset_stats.json
+reports/
+
+# Editor / local artifacts
+.vscode/
+.idea/
+.DS_Store
+*.log
