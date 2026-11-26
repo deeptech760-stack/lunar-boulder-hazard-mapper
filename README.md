@@ -1,4 +1,17 @@
+<div align="center">
+
 # Lunar Boulder Hazard Mapper
+
+### Find a safe touchdown site before you land
+
+**A local hazard map for the Chandrayaan-3 site: detected boulders, DTM slope, safe / caution / unsafe cells and ranked landing spots.**
+
+<img src="docs/screenshots/hero.png" alt="Lunar Boulder Hazard Mapper running in a browser, with a hazard map beside the boulder and landing-site panels" width="860" />
+<br><sub><i>Live at http://127.0.0.1:8001 — the built UI and API are served by one FastAPI process.</i></sub>
+
+</div>
+
+---
 
 Finds boulders in high-resolution lunar orbital images, measures each one, and turns them, together with the
 terrain slope, into a safe / caution / unsafe map for a lander. Built for StarForge 2026 (BMSIT&M), software
@@ -7,6 +20,35 @@ track, problem SW-1.
 The demo scene is the Chandrayaan-3 landing site as it was seen **before** the landing: LROC NAC images from
 July 2023, a month before Vikram touched down. The question the tool answers is the one mission planners had:
 where in this area can a lander set down without hitting a boulder or tipping on a slope?
+
+## The viewer
+
+All four images below are screenshots of the running app, not mockups.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/screenshots/boulders.png" alt="Boulder outlines drawn over the lunar image with the hazard and site layers switched off" />
+<br><sub><b>01 · Boulder outlines.</b> Hazard and site layers off, so every detection and its outline is visible. Click one for confidence, diameter and coordinates.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="docs/screenshots/upload.png" alt="Your image panel with a local file selected and the m/px scale field" />
+<br><sub><b>02 · Add your own image.</b> Pick one or more PNG/JPG/TIFF files from your device, set the image scale, and detection starts automatically. Uploads have no DTM, so hazard uses boulders only.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/screenshots/evidence.png" alt="Detector evidence tab with evaluation charts and model details" />
+<br><sub><b>03 · Detector evidence.</b> The scores, charts and model details behind the boulder detector.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="docs/screenshots/flyover.png" alt="3D fly-over of the prepared Vikram terrain with the hazard layer" />
+<br><sub><b>04 · 3D fly-over.</b> A camera path over the prepared Vikram terrain, with the hazard layer draped on top.</sub>
+</td>
+</tr>
+</table>
+
+---
 
 ## What it does, against the problem statement
 
@@ -66,10 +108,19 @@ overlaps a labelled outline with IoU >= 0.5. mAP comes from Ultralytics validati
 - **Training data** mixes Moon (most tiles), Mars and Earth images; reported scores are on lunar frames.
 - **Touchdown coordinates** are the published ones; their uncertainty is tens of metres.
 
-## Running it
+## Running the live demo
 
-Python: `E:/claude-lab/hackkit/.venv/Scripts/python.exe` (PyTorch with CUDA, Ultralytics, rasterio, FastAPI).
-Node 20+ for the web app.
+No dataset, training or GPU work is needed. The prepared scene, cached detections, model weights and built UI are in the repo. From the project root:
+
+```powershell
+E:/claude-lab/hackkit/.venv/Scripts/python.exe -m uvicorn lbhm.api:app --host 127.0.0.1 --port 8001
+```
+
+Open http://127.0.0.1:8001/. Port **8001** is used because 8000 is occupied on this machine. The same FastAPI process serves the API and `web/dist`. Full setup, fallbacks and troubleshooting are in [`STARTUP.md`](STARTUP.md).
+
+## Rebuilding the model and scene from scratch
+
+Python environment: `E:/claude-lab/hackkit/.venv/Scripts/python.exe` (PyTorch with CUDA, Ultralytics, rasterio, FastAPI). Node 20+ is only needed if you change the web app.
 
 1. **Data.** Download the BOULDERING dataset (Zenodo 14250874) into `data/raw/`, unzip it, then build the
    frame-held-out split:
@@ -81,9 +132,7 @@ Node 20+ for the web app.
    (writes `reports/eval.json`; add `--limit 8 --device cpu` for a quick check).
 4. **Scene.** Put `NAC_DTM_VIKRAMSITE1.TIF` and `NAC_DTM_VIKRAMSITE1_M1442997156_100CM.TIF` (LROC PDS, volume
    LROLRC_2001) in `data/raw/vikram/`, then: `python -m lbhm.scene vikram --size-m 4000`
-5. **API:** `uvicorn lbhm.api:app --port 8000` (one worker; it holds the model).
-6. **Web:** `cd web && npm install && npm run dev`, then open http://localhost:5173. Or `npm run build` and open
-   http://localhost:8000, where the API serves the built app.
+5. **Web changes only:** `cd web && npm install && npm run build`, then reload the URL above. Do not start Vite separately.
 
 Tests: `python -m pytest -q tests`
 
