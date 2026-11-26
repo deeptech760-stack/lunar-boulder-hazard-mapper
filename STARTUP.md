@@ -25,7 +25,7 @@ Port **8001** is intentional — port 8000 is occupied by an unrelated server. L
 Quick check:
 
 ```powershell
-curl http://127.0.0.1:8001/api/scenes
+curl.exe -s http://127.0.0.1:8001/api/scenes
 ```
 
 Expected: a JSON response containing `vikram`.
